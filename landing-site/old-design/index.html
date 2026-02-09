@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSPIRE - Happiness at Work</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="/">
+                    <img src="/images/logo.png" alt="INSPIRE - Inner Motivation" class="logo-image">
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="#contact">Contact</a>
+                <div class="language-switcher">
+                    <select id="lang-select" onchange="switchLanguage(this.value)">
+                        <option value="en">EN</option>
+                        <option value="sr">SR</option>
+                        <option value="hr">HR</option>
+                        <option value="ba">BA</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="decorative-circles left">
+                <div class="circle red"></div>
+                <div class="circle blue"></div>
+                <div class="circle green"></div>
+            </div>
+            <h2 class="hero-title" data-i18n="hero.title">
+                The INSPIRE framework enables you<br>to have happy people at work
+            </h2>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="service-grid">
+                <!-- Selection & Recruitment -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/images/razmena.png" alt="Selection and Recruitment">
+                    </div>
+                    <h3 data-i18n="services.recruitment.title">SELECTION AND RECRUITMENT</h3>
+                    <ul>
+                        <li data-i18n="services.recruitment.item1">Assessing "fit to job" competencies</li>
+                        <li data-i18n="services.recruitment.item2">Coaching and mentoring</li>
+                        <li data-i18n="services.recruitment.item3">Career development and training</li>
+                    </ul>
+                </div>
+
+                <!-- Team Management -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/images/saradnja.png" alt="Working with Teams">
+                    </div>
+                    <h3 data-i18n="services.teamwork.title">WORKING WITH TEAMS</h3>
+                    <ul>
+                        <li data-i18n="services.teamwork.item1">Leading and managing people and teams</li>
+                        <li data-i18n="services.teamwork.item2">Motivation and increasing efficiency and engagement</li>
+                        <li data-i18n="services.teamwork.item3">Creating top teams</li>
+                    </ul>
+                </div>
+
+                <!-- Communication -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <img src="/images/comm.png" alt="Communication">
+                    </div>
+                    <h3 data-i18n="services.communication.title">COMMUNICATION</h3>
+                    <ul>
+                        <li data-i18n="services.communication.item1">Achieving excellent internal communication</li>
+                        <li data-i18n="services.communication.item2">Prevention and conflict resolution</li>
+                        <li data-i18n="services.communication.item3">Discovering impactful communication based on personality type</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience Banner -->
+    <section class="audience-banner">
+        <div class="container">
+            <h2 data-i18n="audience.title">
+                INSPIRE is designed for HR Managers, Company Owners, and Managers
+            </h2>
+        </div>
+    </section>
+
+    <!-- Target Audiences Section -->
+    <section class="audiences">
+        <div class="container">
+            <div class="audience-grid">
+                <!-- HR Managers -->
+                <div class="audience-card">
+                    <h3 data-i18n="audiences.hr.title">HR MANAGERS</h3>
+                    <p data-i18n="audiences.hr.description">
+                        Find the best way of working for each employee and thus achieve better results
+                    </p>
+                    <a href="/hr-managers.html" class="cta-link" data-i18n="audiences.hr.cta">Click here for more details</a>
+                </div>
+
+                <!-- Business Owners -->
+                <div class="audience-card">
+                    <h3 data-i18n="audiences.owners.title">BUSINESS OWNERS</h3>
+                    <p data-i18n="audiences.owners.description">
+                        With our help, learn how to make your people successful in the long term
+                    </p>
+                    <a href="/business-owners.html" class="cta-link" data-i18n="audiences.owners.cta">Click here for more details</a>
+                </div>
+
+                <!-- Managers -->
+                <div class="audience-card">
+                    <h3 data-i18n="audiences.managers.title">MANAGERS</h3>
+                    <p data-i18n="audiences.managers.description">
+                        Discover whether your team might have more capacity than they are currently using
+                    </p>
+                    <a href="/managers.html" class="cta-link" data-i18n="audiences.managers.cta">Click here for more details</a>
+                </div>
+            </div>
+            <div class="decorative-circles right">
+                <div class="circle gray"></div>
+                <div class="circle red"></div>
+                <div class="circle green"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#about" data-i18n="footer.about">What is INSPIRE?</a>
+                <a href="#case-studies" data-i18n="footer.cases">Case Studies</a>
+                <a href="#contact" data-i18n="footer.contact">Contact</a>
+                <a href="#privacy" data-i18n="footer.privacy">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/translations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

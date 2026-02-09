@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - INSPIRE</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/detail-pages.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="/">
+                    <img src="/images/logo.png" alt="INSPIRE - Inner Motivation" class="logo-image">
+                </a>
+            </div>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/contact.html">Contact</a>
+                <div class="language-switcher">
+                    <select id="lang-select" onchange="switchLanguage(this.value)">
+                        <option value="en">EN</option>
+                        <option value="sr">SR</option>
+                        <option value="hr">HR</option>
+                        <option value="ba">BA</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="detail-hero">
+        <div class="container">
+            <h1 class="detail-title">Contact Us</h1>
+            <p class="detail-subtitle">Get in touch to learn more about the INSPIRE framework</p>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section" style="padding: 80px 0;">
+        <div class="container">
+            <h2>Send us a message</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Whether you're interested in our programs, have questions about INSPIRE, or want to discuss how we can help your organization, we'd love to hear from you.
+            </p>
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" name="company" placeholder="Company Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Phone Number">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <select name="interest" style="width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; color: #666;">
+                        <option value="">I'm interested in...</option>
+                        <option value="hr-manager">INSPIRE for HR Managers</option>
+                        <option value="business-owner">INSPIRE for Business Owners</option>
+                        <option value="manager">INSPIRE for Managers</option>
+                        <option value="general">General Information</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="#about">What is INSPIRE?</a>
+                <a href="#case-studies">Case Studies</a>
+                <a href="/contact.html">Contact</a>
+                <a href="#privacy">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/translations.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

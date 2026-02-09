@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSPIRE - Sreća na Poslu</title>
+    <script src="https://cdn.tailwindcss.com?v=20260105"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'inspire-teal': '#2C9B94',
+                        'inspire-purple': '#6B4380',
+                        'inspire-coral': '#D94848',
+                        'inspire-green': '#5FB89C',
+                        'inspire-dark': '#2C3E50',
+                        'inspire-navy': '#34495E',
+                    },
+                    fontFamily: {
+                        'sans': ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+        <style>
+        /* Force dark colors for better contrast */
+        .bg-inspire-teal {
+            background-color: #2C9B94 !important;
+        }
+        .bg-inspire-purple {
+            background-color: #6B4380 !important;
+        }
+        .bg-inspire-coral {
+            background-color: #D94848 !important;
+        }
+        .bg-inspire-dark {
+            background-color: #2C3E50 !important;
+        }
+        .text-inspire-teal {
+            color: #2C9B94 !important;
+        }
+        .text-inspire-purple {
+            color: #6B4380 !important;
+        }
+        .text-inspire-coral {
+            color: #D94848 !important;
+        }
+
+        .hero-bg {
+            background-image: url('/images/background.svg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: right center;
+        }
+        .section-bg {
+            position: relative;
+        }
+        .section-bg::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background-image: url('/images/other-backgroun-image.svg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        .section-bg > * {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="/sr/">
+                        <img src="/images/logo.png" alt="INSPIRE" class="h-12 w-auto">
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-gray-700 hover:text-inspire-teal font-medium transition">Usluge</a>
+                    <a href="/sr/contact.html" class="text-gray-700 hover:text-inspire-teal font-medium transition">Kontakt</a>
+
+                    <!-- Language Switcher -->
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 px-4 py-2 border-2 border-gray-200 rounded-lg hover:border-inspire-teal transition">
+                            <span class="text-xl">🇷🇸</span>
+                            <span class="font-medium">SR</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                            <a href="/" class="flex items-center gap-3 px-4 py-3 hover:bg-inspire-teal/5 transition">
+                                <span class="text-xl">🇬🇧</span>
+                                <span class="font-medium">Engleski</span>
+                            </a>
+                            <a href="/sr/" class="flex items-center gap-3 px-4 py-3 hover:bg-inspire-teal/5 transition">
+                                <span class="text-xl">🇷🇸</span>
+                                <span class="font-medium">Srpski</span>
+                            </a>
+                            <a href="/hr/" class="flex items-center gap-3 px-4 py-3 hover:bg-inspire-teal/5 transition">
+                                <span class="text-xl">🇭🇷</span>
+                                <span class="font-medium">Hrvatski</span>
+                            </a>
+                            <a href="/ba/" class="flex items-center gap-3 px-4 py-3 hover:bg-inspire-teal/5 transition">
+                                <span class="text-xl">🇧🇦</span>
+                                <span class="font-medium">Bosanski</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-gray-100">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#services" class="block text-gray-700 hover:text-inspire-teal font-medium transition">Usluge</a>
+                <a href="/sr/contact.html" class="block text-gray-700 hover:text-inspire-teal font-medium transition">Kontakt</a>
+                <div class="pt-4 border-t border-gray-200 grid grid-cols-2 gap-3">
+                    <a href="/" class="flex items-center gap-2 px-4 py-3 border-2 border-gray-200 rounded-lg hover:border-inspire-teal transition">
+                        <span class="text-xl">🇬🇧</span>
+                        <span class="font-medium">EN</span>
+                    </a>
+                    <a href="/sr/" class="flex items-center gap-2 px-4 py-3 border-2 border-gray-200 rounded-lg hover:border-inspire-teal transition">
+                        <span class="text-xl">🇷🇸</span>
+                        <span class="font-medium">SR</span>
+                    </a>
+                    <a href="/hr/" class="flex items-center gap-2 px-4 py-3 border-2 border-gray-200 rounded-lg hover:border-inspire-teal transition">
+                        <span class="text-xl">🇭🇷</span>
+                        <span class="font-medium">HR</span>
+                    </a>
+                    <a href="/ba/" class="flex items-center gap-2 px-4 py-3 border-2 border-gray-200 rounded-lg hover:border-inspire-teal transition">
+                        <span class="text-xl">🇧🇦</span>
+                        <span class="font-medium">BA</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden hero-bg" style="background-color: #2C9B94 !important;">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+            <div class="max-w-3xl">
+                <!-- Main Heading -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                    INSPIRE framework vam omogućava da na poslu imate srećne ljude
+                </h1>
+
+                <!-- Subheading -->
+                <p class="text-xl lg:text-2xl text-white/90 mb-10">
+                    Transformišite svoju organizaciju kroz uvide zasnovane na podacima, personalizovani razvoj i dokazane metodologije.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="#audiences" class="px-8 py-4 bg-white text-inspire-teal font-bold rounded-lg hover:shadow-lg transition-shadow">
+                        Započnite Vaše Putovanje
+                    </a>
+                    <a href="#services" class="px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-inspire-teal transition-colors">
+                        Saznaj Više
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usluge Section -->
+    <section id="services" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-5xl font-bold text-inspire-dark mb-4">
+                    Šta Nudimo
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Sveobuhvatna rešenja za izgradnju visoko efikasnih timova i uspešnih radnih kultura
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white rounded-lg shadow p-8 text-center">
+                    <img src="/images/razmena.png" alt="Selection" class="w-20 h-20 object-contain mx-auto mb-6">
+                        <h3 class="text-2xl font-bold mb-6 text-inspire-dark">Selekcija i Regrutacija</h3>
+                        <ul class="space-y-3 text-gray-600 text-left max-w-xs mx-auto">
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-teal mt-1 flex-shrink-0">✓</span>
+                                <span>Procena "fit to job" kompetencija</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-teal mt-1 flex-shrink-0">✓</span>
+                                <span>Koučing i mentoring programs</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-teal mt-1 flex-shrink-0">✓</span>
+                                <span>Razvoj karijere i obuke</span>
+                            </li>
+                        </ul>
+                    </ul>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white rounded-lg shadow p-8 text-center">
+                    <img src="/images/saradnja.png" alt="Teams" class="w-20 h-20 object-contain mx-auto mb-6">
+                        <h3 class="text-2xl font-bold mb-6 text-inspire-dark">Rad sa Timovima</h3>
+                        <ul class="space-y-3 text-gray-600 text-left max-w-xs mx-auto">
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-purple mt-1 flex-shrink-0">✓</span>
+                                <span>Rukovođenje i upravljanje ljudima i timovima</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-purple mt-1 flex-shrink-0">✓</span>
+                                <span>Motivacija i povećanje efikasnosti</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-purple mt-1 flex-shrink-0">✓</span>
+                                <span>Stvaranje top timova</span>
+                            </li>
+                        </ul>
+                    </ul>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white rounded-lg shadow p-8 text-center">
+                    <img src="/images/comm.png" alt="Komunikacija" class="w-20 h-20 object-contain mx-auto mb-6">
+                        <h3 class="text-2xl font-bold mb-6 text-inspire-dark">Komunikacija</h3>
+                        <ul class="space-y-3 text-gray-600 text-left max-w-xs mx-auto">
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-coral mt-1 flex-shrink-0">✓</span>
+                                <span>Postizanje odlične interne komunikacije</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-coral mt-1 flex-shrink-0">✓</span>
+                                <span>Prevencija i rešavanje konflikata</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-inspire-coral mt-1 flex-shrink-0">✓</span>
+                                <span>Uticajna komunikacija prema tipu osobe</span>
+                            </li>
+                        </ul>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience Banner -->
+    <section class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl lg:text-4xl font-bold text-inspire-dark mb-4">
+                INSPIRE je namenjen HR menadžerima, Vlasnicima kompanija i Menadžerima
+            </h2>
+        </div>
+    </section>
+
+    <!-- Target Audiences Section -->
+    <section id="audiences" class="py-20 lg:py-32 bg-gray-50 section-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- HR Menadžeri Card -->
+                <a href="/sr/hr-managers.html" class="bg-white rounded-xl shadow-lg overflow-hidden border-t-8 hover:shadow-2xl transition-shadow" style="border-top-color: #2C9B94;">
+                    <div class="p-8 text-center">
+                        <img src="/images/razmena.png" alt="HR Menadžeri" class="w-20 h-20 object-contain mx-auto mb-6">
+                        <h3 class="text-2xl font-bold mb-4" style="color: #2C3E50;">HR Menadžeri</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                            Pronalaze najbolji način rada za svakog od zaposlenih i time ostvaruju bolje rezultate
+                        </p>
+                        <span class="inline-flex items-center gap-2 text-inspire-teal font-semibold">
+                            Saznaj Više
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Vlasnici kompanija Card -->
+                <a href="/sr/business-owners.html" class="bg-white rounded-xl shadow-lg overflow-hidden border-t-8 hover:shadow-2xl transition-shadow" style="border-top-color: #6B4380;">
+                    <div class="p-8 text-center">
+                        <img src="/images/comm.png" alt="Vlasnici kompanija" class="w-20 h-20 object-contain mx-auto mb-6">
+                        <h3 class="text-2xl font-bold mb-4" style="color: #2C3E50;">Vlasnici kompanija</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                            Uz našu pomoć uče kako da njihovi ljudi budu dugoročno uspešni
+                        </p>
+                        <span class="inline-flex items-center gap-2 text-inspire-purple font-semibold">
+                            Saznaj Više
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Menadžeri Card -->
+                <a href="/sr/managers.html" class="bg-white rounded-xl shadow-lg overflow-hidden border-t-8 hover:shadow-2xl transition-shadow" style="border-top-color: #2C3E50;">
+                    <div class="p-8 text-center">
+                        <img src="/images/rukovodjenje.png" alt="Menadžeri" class="w-20 h-20 object-contain mx-auto mb-6">
+                        <h3 class="text-2xl font-bold mb-4" style="color: #2C3E50;">Menadžeri</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed mb-4">
+                            Otkrivaju da li njihov tim možda ima više kapaciteta nego što ih koristi
+                        </p>
+                        <span class="inline-flex items-center gap-2 text-inspire-dark font-semibold">
+                            Saznaj Više
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-5xl font-bold text-inspire-dark mb-4">
+                    Zašto INSPIRE funkcioniše
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Dokazani rezultati organizacija koje koriste INSPIRE metodologiju
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full flex items-center justify-center shadow-xl" style="background-color: #2C9B94 !important;">
+                        <span class="text-5xl font-bold text-white">25%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-inspire-dark">Veća profitabilnost</h3>
+                    <p class="text-gray-600 text-lg mb-4">sa angažovanim timovima</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2 max-w-xs mx-auto">
+                        <div class="bg-inspire-teal h-2 rounded-full" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full flex items-center justify-center shadow-xl" style="background-color: #6B4380 !important;">
+                        <span class="text-5xl font-bold text-white">50%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-inspire-dark">Smanjenje fluktuacije</h3>
+                    <p class="text-gray-600 text-lg mb-4">u troškovima zapošljavanja</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2 max-w-xs mx-auto">
+                        <div class="bg-inspire-purple h-2 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-40 h-40 mx-auto mb-6 rounded-full flex items-center justify-center shadow-xl" style="background-color: #D94848 !important;">
+                        <span class="text-4xl font-bold text-white">100%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-inspire-dark">Bolje odluke</h3>
+                    <p class="text-gray-600 text-lg mb-4">sa usklađenim timovima</p>
+                    <div class="w-full bg-gray-200 rounded-full h-2 max-w-xs mx-auto">
+                        <div class="bg-white h-2 rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-inspire-teal">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">
+                Spremni ste da transformišete svoje radno mesto?
+            </h2>
+            <p class="text-xl text-white/90 mb-10">
+                Započnite svoje INSPIRE putovanje danas i otključajte pun potencijal vašeg tima
+            </p>
+            <a href="/sr/contact.html" class="inline-flex items-center gap-3 px-10 py-5 bg-white text-inspire-teal font-bold text-lg rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300">
+                Započnite Sada
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-inspire-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="mb-4">
+                        <h3 class="text-3xl font-bold text-white">INSPIRE</h3>
+                        <p class="text-inspire-teal text-sm font-medium">Sreća na poslu</p>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Transformišemo radna mesta kroz uvide zasnovane na podacima i dokazane metodologije.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Brze veze</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-inspire-teal transition">Usluge</a></li>
+                        <li><a href="#audiences" class="hover:text-inspire-teal transition">Za Vas</a></li>
+                        <li><a href="/sr/contact.html" class="hover:text-inspire-teal transition">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Programi</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/sr/hr-managers.html" class="hover:text-inspire-teal transition">HR Menadžeri</a></li>
+                        <li><a href="/sr/business-owners.html" class="hover:text-inspire-teal transition">Vlasnici kompanija</a></li>
+                        <li><a href="/sr/managers.html" class="hover:text-inspire-teal transition">Menadžeri</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Jezici</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/sr/" class="hover:text-inspire-teal transition">Engleski</a></li>
+                        <li><a href="/sr/sr/" class="hover:text-inspire-teal transition">Srpski</a></li>
+                        <li><a href="/sr/hr/" class="hover:text-inspire-teal transition">Hrvatski</a></li>
+                        <li><a href="/sr/ba/" class="hover:text-inspire-teal transition">Bosanski</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2026 INSPIRE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Gamification JavaScript -->
+    
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ba">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontaktirajte nas - INSPIRE</title>
+    <script src="https://cdn.tailwindcss.com?v=20260105"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'inspire-teal': '#2C9B94',
+                        'inspire-purple': '#6B4380',
+                        'inspire-coral': '#D94848',
+                        'inspire-green': '#5FB89C',
+                        'inspire-dark': '#2C3E50',
+                        'inspire-navy': '#34495E',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="/ba/">
+                        <img src="/images/logo.png" alt="INSPIRE" class="h-12 w-auto">
+                    </a>
+                </div>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="/ba/" class="text-gray-700 hover:text-inspire-teal font-medium transition">Početna</a>
+                    <a href="/ba/contact.html" class="text-inspire-teal font-medium">Kontakt</a>
+                    <div class="relative group">
+                        <button class="flex items-center gap-2 px-4 py-2 border-2 border-gray-200 rounded-lg hover:border-inspire-teal transition">
+                            <span class="text-xl">🇧🇦</span>
+                            <span class="font-medium">BA</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                            <a href="/ba/sr/contact.html" class="flex items-center gap-3 px-4 py-3 hover:bg-inspire-teal/5 transition">
+                                <span class="text-xl">🇷🇸</span>
+                                <span class="font-medium">Srpski</span>
+                            </a>
+                            <a href="/ba/hr/contact.html" class="flex items-center gap-3 px-4 py-3 hover:bg-inspire-teal/5 transition">
+                                <span class="text-xl">🇭🇷</span>
+                                <span class="font-medium">Hrvatski</span>
+                            </a>
+                            <a href="/ba/contact.html" class="flex items-center gap-3 px-4 py-3 hover:bg-inspire-teal/5 transition">
+                                <span class="text-xl">🇧🇦</span>
+                                <span class="font-medium">Bosanski</span>
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden" style="background-color: #2C9B94 !important;">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-white text-center">
+            <div class="inline-block mb-6 px-6 py-2 bg-white/20 backdrop-blur-sm rounded-full">
+                <span class="font-semibold flex items-center gap-2">
+                    <span>✉️</span>
+                    Stupite u kontakt
+                </span>
+            </div>
+            <h1 class="text-4xl lg:text-6xl font-bold mb-6">
+                Kontaktirajte nas
+            </h1>
+            <p class="text-xl lg:text-2xl max-w-3xl mx-auto">
+                Spremni ste da transformišete svoje radno mjesto? Započnimo razgovor
+            </p>
+        </div>
+    </section>
+
+    <!-- Kontakt Form Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Intro Text -->
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-inspire-dark mb-4">
+                    Pošaljite nam poruku
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Bilo da ste zainteresovani za naše programe, imate pitanja o INSPIRE-u, ili želite razgovarati o tome kako možemo pomoći vašoj organizaciji, rado ćemo vas čuti.
+                </p>
+            </div>
+
+            <!-- Kontakt Form -->
+            <form id="contactForm" class="bg-gray-50 rounded-lg p-8 lg:p-12 shadow-xl">
+                <!-- Honeypot field - hidden from humans, bots fill it -->
+                <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                    <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
+                </div>
+                <input type="hidden" id="formLoadTime" value="">
+
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <!-- Name -->
+                    <div>
+                        <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Vaše ime <span class="text-inspire-coral">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            onblur="awardXP(5, 'Filled name field')"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-inspire-teal focus:outline-none transition"
+                            placeholder="Meho Mehić"
+                        >
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Vaš email <span class="text-inspire-coral">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            onblur="awardXP(5, 'Filled email field')"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-inspire-teal focus:outline-none transition"
+                            placeholder="meho@kompanija.com"
+                        >
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <!-- Company -->
+                    <div>
+                        <label for="company" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Naziv kompanije
+                        </label>
+                        <input
+                            type="text"
+                            id="company"
+                            name="company"
+                            onblur="awardXP(5, 'Filled company field')"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-inspire-teal focus:outline-none transition"
+                            placeholder="Vaša kompanija"
+                        >
+                    </div>
+
+                    <!-- Phone -->
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Broj telefona
+                        </label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            onblur="awardXP(5, 'Filled phone field')"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-inspire-teal focus:outline-none transition"
+                            placeholder="+387 (33) 123-456"
+                        >
+                    </div>
+                </div>
+
+                <!-- Interest Dropdown -->
+                <div class="mb-6">
+                    <label for="interest" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Zainteresovan/a sam za...
+                    </label>
+                    <select
+                        id="interest"
+                        name="interest"
+                        onchange="awardXP(10, 'Selected interest')"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-inspire-teal focus:outline-none transition bg-white"
+                    >
+                        <option value="">Odaberite opciju</option>
+                        <option value="hr-manager">INSPIRE for HR Menadžeri</option>
+                        <option value="business-owner">INSPIRE for Vlasnici kompanija</option>
+                        <option value="manager">INSPIRE for Menadžeri</option>
+                        <option value="general">General Information</option>
+                        <option value="partnership">Partnership Opportunities</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Message -->
+                <div class="mb-8">
+                    <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">
+                        Vaša poruka <span class="text-inspire-coral">*</span>
+                    </label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        required
+                        onblur="awardXP(10, 'Filled message field')"
+                        class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-inspire-teal focus:outline-none transition resize-none"
+                        placeholder="Tell us more about your needs and how we can help..."
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button
+                        type="submit"
+                        class="px-12 py-4 bg-inspire-teal text-white font-bold text-lg rounded-xl hover:shadow-lg hover:scale-105 transition-all duration-300 inline-flex items-center gap-3"
+                    >
+                        <span>Pošalji poruku</span>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </button>
+                    <p class="text-sm text-gray-500 mt-4">
+                        Odgovorit ćemo vam u roku od 24 sata
+                    </p>
+                </div>
+            </form>
+
+            <!-- Success Message (Hidden by default) -->
+            <div id="successMessage" class="hidden bg-inspire-teal text-white p-8 rounded-lg text-center mt-8 shadow-xl">
+                <div class="text-6xl mb-4">🎉</div>
+                <h3 class="text-3xl font-bold mb-2">Poruka poslana!</h3>
+                <p class="text-lg mb-4">Hvala vam što ste nas kontaktirali. Primili smo vašu poruku i javit ćemo vam se uskoro.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Info Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- Info Card 1 -->
+                <div class="bg-white rounded-lg p-8 shadow-lg text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-inspire-teal/10 rounded-lg flex items-center justify-center">
+                        <svg class="w-8 h-8 text-inspire-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-inspire-dark">Pošaljite nam email</h3>
+                    <p class="text-gray-600">Kontaktirajte nas putem emaila</p>
+                    <a href="mailto:info@inspirenow.us" class="text-inspire-teal hover:text-inspire-green transition mt-2 inline-block font-semibold">
+                        info@inspirenow.us
+                    </a>
+                </div>
+
+                <!-- Info Card 2 -->
+                <div class="bg-white rounded-lg p-8 shadow-lg text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-inspire-purple/10 rounded-lg flex items-center justify-center">
+                        <svg class="w-8 h-8 text-inspire-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-inspire-dark">Vrijeme odgovora</h3>
+                    <p class="text-gray-600">Obično odgovaramo u roku od</p>
+                    <p class="text-inspire-purple font-bold text-lg mt-2">24 sata</p>
+                </div>
+
+                <!-- Info Card 3 -->
+                <div class="bg-white rounded-lg p-8 shadow-lg text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-inspire-teal/10 rounded-lg flex items-center justify-center">
+                        <svg class="w-8 h-8 text-inspire-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-inspire-dark">Globalna prisutnost</h3>
+                    <p class="text-gray-600">U službi organizacija</p>
+                    <p class="text-inspire-coral font-bold text-lg mt-2">širom svijeta</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-inspire-teal text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl lg:text-4xl font-bold mb-6">
+                Radije biste prvo sami istražili?
+            </h2>
+            <p class="text-xl mb-10 opacity-90">
+                Saznajte više o našim programima i vidite koji odgovara vašim potrebama
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="/ba/hr-managers.html" class="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/20 transition-all">
+                    HR Menadžeri
+                </a>
+                <a href="/ba/business-owners.html" class="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/20 transition-all">
+                    Vlasnici kompanija
+                </a>
+                <a href="/ba/managers.html" class="px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white font-semibold rounded-xl hover:bg-white/20 transition-all">
+                    Menadžeri
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-inspire-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <a href="/ba/">
+                    <img src="/images/logo.png" alt="INSPIRE" class="h-12 mx-auto mb-4 brightness-0 invert">
+                </a>
+                <div class="flex flex-wrap justify-center gap-8 mb-8 text-gray-400">
+                    <a href="/ba/" class="hover:text-inspire-teal transition">Početna</a>
+                    <a href="/ba/hr-managers.html" class="hover:text-inspire-teal transition">HR Menadžeri</a>
+                    <a href="/ba/business-owners.html" class="hover:text-inspire-teal transition">Vlasnici kompanija</a>
+                    <a href="/ba/managers.html" class="hover:text-inspire-teal transition">Menadžeri</a>
+                </div>
+                <p class="text-gray-500 text-sm">&copy; 2026 INSPIRE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script>
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz6hjYHc-LHeLavACxAV0CwaAw5-h2ddFsUnVRu7BFtcrXDMcDD3cqxEfJeU3NZWj2D/exec';
+
+        // Record when form loaded (for time-based spam check)
+        document.getElementById('formLoadTime').value = Date.now();
+
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Spam check 1: Honeypot field should be empty
+            const honeypot = document.getElementById('website').value;
+            if (honeypot) {
+                showSuccessMessage();
+                return;
+            }
+
+            // Spam check 2: Form should take at least 3 seconds to fill
+            const loadTime = parseInt(document.getElementById('formLoadTime').value);
+            const submitTime = Date.now();
+            if (submitTime - loadTime < 3000) {
+                showSuccessMessage();
+                return;
+            }
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span>Slanje...</span>';
+            submitBtn.disabled = true;
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                company: document.getElementById('company').value,
+                phone: document.getElementById('phone').value,
+                interest: document.getElementById('interest').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                showSuccessMessage();
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Došlo je do greške pri slanju poruke. Molimo pokušajte ponovo ili nas kontaktirajte direktno na info@inspirenow.us');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        function showSuccessMessage() {
+            document.getElementById('contactForm').classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+
+</body>
+</html>
